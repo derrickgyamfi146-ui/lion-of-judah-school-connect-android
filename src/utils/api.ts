@@ -24,9 +24,14 @@ export async function apiRequest<T>(
     headers.Authorization = `Bearer ${options.token}`;
   }
 
+  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\\/+$/, '');
+  const requestUrl = apiBaseUrl
+    ? `${apiBaseUrl}${path.startsWith('/') ? path : `/${path}`}`
+    : path;
+
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await fetch(requestUrl, {
       method: options.method || 'GET',
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
