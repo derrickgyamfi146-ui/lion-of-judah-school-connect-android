@@ -13,6 +13,33 @@ async function startServer() {
   const port = Number(process.env.PORT) || 3000;
 
   app.set('trust proxy', 1);
+
+  // Allow only the native Capacitor WebView origins and the configured web app.
+  const allowedOrigins = new Set(['http://localhost', 'https://localhost', 'capacitor://localhost']);
+  const configuredAppUrl = process.env.APP_URL?.trim();
+  if (configuredAppUrl) {
+    try {
+      allowedOrigins.add(new URL(configuredAppUrl).origin);
+    } catch {
+      console.warn('APP_URL is not a valid URL; it will not be added to CORS allowlist.');
+    }
+  }
+
+  app.use((req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    }
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   app.use(express.json({ limit: '12mb' }));
 
   registerApiRoutes(app);
