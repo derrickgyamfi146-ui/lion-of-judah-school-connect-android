@@ -1,0 +1,6 @@
+{
+  "name": "Lionheart — Lion of Judah International School",
+  "description": "Official school management platform for Lion of Judah International School, Ghana. Connecting administration, teachers, parents, and students.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
