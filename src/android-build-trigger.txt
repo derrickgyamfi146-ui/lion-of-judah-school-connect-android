@@ -1,0 +1,1 @@
+Android APK rebuild trigger after backend URL configuration.
