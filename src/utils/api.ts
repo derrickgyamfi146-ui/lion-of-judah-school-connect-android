@@ -24,7 +24,7 @@ export async function apiRequest<T>(
     headers.Authorization = `Bearer ${options.token}`;
   }
 
-  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\\/+$/, '');
+  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
   const requestUrl = apiBaseUrl
     ? `${apiBaseUrl}${path.startsWith('/') ? path : `/${path}`}`
     : path;
